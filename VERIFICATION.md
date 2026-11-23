@@ -1,6 +1,6 @@
 # Verification record and reproduction
 
-Review date: 19 November 2026. Code targets the 13 November draft; optional polyfill is 0.1.1.
+Latest review: 23 November 2026 against the 19 November draft. Optional polyfill is 0.1.1. The earlier browser record is retained below.
 
 ## Automated handler and contract tests
 
@@ -28,3 +28,9 @@ See [Chrome setup](https://developer.chrome.com/docs/ai/webmcp) and [draft speci
 Chrome 157.0.8103.79 on Windows, 19 November 2026, trustworthy localhost. No required native draft API was exposed. The explicit polyfill 0.1.1 mode registered and discovered the intended tools and returned the known catalogue fixture through getTools → executeTool. Manual execution was recorded separately. Playground checks passed for documentation and availability lookup, unknown-property rejection, empty result, exact literal-text review, refusal, local approval with sent:false, 60-second review expiry, registration removal and re-registration without duplicates. Narrow-viewport review showed no horizontal overflow at the observed 468 CSS-pixel width.
 
 This is polyfill/browser-interface evidence. Native browser-agent invocation, cross-origin delegation, real server authorization and durable replay protection remain unverified/out of scope.
+
+## Registration-only compatibility — 23 November 2026
+
+All 12 handler/contract tests passed. In isolated Chrome 158.0.8127.37 on Windows at trustworthy localhost, a recording context with registerTool and getTools, without executeTool, captured the selected catalogue tool on load. Invocation stayed disabled and the manual catalogue returned lamp-01. The explicit polyfill 0.1.1 experiment still invoked the catalogue tool through getTools and executeTool, and registration cleanup disabled invocation.
+
+Registration detection is not execution evidence. The recording shim does not run handlers. Native browser-agent interoperability remains unverified.

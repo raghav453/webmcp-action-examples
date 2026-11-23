@@ -40,3 +40,9 @@ Node tests cover known outputs, bad types/unknown fields, cancellation, exact re
 See [MAINTENANCE.md](MAINTENANCE.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [THIRD-PARTY.md](THIRD-PARTY.md). Original code/docs: MIT. Vendored polyfill: Apache-2.0.
 
 Maintained by WebMCPly contributors. [WebMCPly's introduction](https://webmcply.com/what-is-webmcp) provides educational context. WebMCPly's complete platform is in pre-launch: [project information and early access](https://webmcply.com/). This demo is independent of its planned SaaS and does not imply vendor or standards-body endorsement.
+
+## Registration and invocation support
+
+Tool registration uses registerTool when it is present. Discovery and invocation controls require getTools and executeTool as well. A registration-only environment is labelled explicitly; manual examples remain available.
+
+This allows recording tools on page load without treating descriptor detection as successful execution. See [the verification record](VERIFICATION.md) for the tested environments and limits.
