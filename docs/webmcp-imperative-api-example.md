@@ -1,20 +1,23 @@
-# Register, discover and remove an imperative tool
+# Register, discover and remove a WebMCP tool
 
-The supported revision is the [13 November 2026 draft](https://webmachinelearning.github.io/webmcp/). The implementation lives in [registration.mjs](../registration.mjs). It checks all three required methods before using the API, awaits each registration and aborts the shared registration signal if setup fails partway through.
+Reviewed 2026-11-30. The optional runtime is pinned [polyfill 0.2.0](../THIRD-PARTY.md); the reference API is [document.modelContext in the current draft](https://webmachinelearning.github.io/webmcp/). Browser implementations must be checked separately.
+
+Registration needs `registerTool`. Discovery and invocation additionally need `getTools` and `executeTool`. A registration-only environment can record descriptors without executing a callback; it must retain the manual fallback.
 
 ```js
 import { createTools } from '../actions.mjs';
 import { draftContext, registerTools, invoke } from '../registration.mjs';
+
 const context = draftContext(document);
-if (!context) throw new Error('Draft API unavailable in this environment');
+if (!context) throw new Error('Invocation API unavailable in this environment');
 const lifecycle = await registerTools(context, [createTools()[0]]);
 const result = await invoke(context, 'search_catalog', { query: 'lamp' });
-console.log(result.raw); // runtime's serialized response
-lifecycle.abort(); // removes the registration
+console.log(result.raw); // serialized response from the recorded runtime
+lifecycle.abort(); // remove this registration
 ```
 
-invoke discovers the tool object and selects the expected origin before executeTool. It does not pass a bare tool name to the draft execution method. For multi-frame applications, choose the intended window context as well; this demo owns one top-level document and does not test cross-origin delegation.
+Version 0.2.0 discovery returns opaque `Tool` objects. Pass the discovered instance to `executeTool`; do not reconstruct it from its name or JSON fields. An old Tool rejects after removal even when a new registration reuses the same name. The helper preserves the discovered object and selects the expected origin. Cross-origin delegation is outside this demo's verification.
 
-There are two cancellation lifetimes: registration ends when the page/action context ends; execution ends when a caller aborts one invocation. Keep separate controllers. The demo propagates execution signals into review and cancels pending work on pagehide. Removing registration also cancels the active local action.
+Keep separate cancellation lifetimes: registration ends on teardown, while a caller can abort one execution. The demo cancels pending local work on pagehide and registration removal. Check actual discovery after cleanup, then register again without duplicates.
 
-Test cleanup through discovery rather than merely checking a local controller's aborted property. Re-register once and check for duplicates. Older navigator.modelContext/unregisterTool examples target another revision and are not a current-draft teardown strategy. Polyfill mode is explicit and versioned; it is not native verification.
+[Browser evidence](../VERIFICATION.md) distinguishes handler tests, registration shims, explicit polyfill execution and unverified native-agent behavior. Older navigator.modelContext/unregisterTool snippets target another revision.

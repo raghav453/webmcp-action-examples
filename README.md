@@ -1,6 +1,22 @@
-# WebMCP action examples
+# WebMCP JavaScript action examples
 
-Runnable JavaScript examples for a bounded catalogue search, documentation search, fictional service availability and a human-reviewed local support draft. Use these when you need to implement and test a clear tool contract without a framework or unreleased backend. Each example can run independently by selecting its URL parameter. The same handler serves the manual UI and the registered tool.
+Four runnable examples with shared, validated handlers: catalogue search, documentation lookup, fictional availability and a human-reviewed local draft. No framework, account or backend required.
+
+**[Try the live examples](https://raghav453.github.io/webmcp-action-examples/)** · [Copy the handlers](actions.mjs) · [Registration and cleanup](registration.mjs) · [Verification](VERIFICATION.md)
+
+[![Runnable WebMCP JavaScript examples](preview.png)](https://raghav453.github.io/webmcp-action-examples/)
+
+## Try a known result first
+
+| Example | Live task | Expected result |
+| --- | --- | --- |
+| Catalogue | [Search lamp under 50](https://raghav453.github.io/webmcp-action-examples/?example=catalog) | One item: `lamp-01` |
+| Validation | [Load an invalid price](https://raghav453.github.io/webmcp-action-examples/?example=catalog&sample=invalid) | Reject `maxPrice: "50"` |
+| Documentation | [Search cancellation notes](https://raghav453.github.io/webmcp-action-examples/?example=docs) | One registration/cleanup note |
+| Availability | [Check the north fixture](https://raghav453.github.io/webmcp-action-examples/?example=availability) | `available: true`; no booking |
+| Local review | [Prepare and refuse a draft](https://raghav453.github.io/webmcp-action-examples/?example=request) | `status: "canceled"`, `sent: false` |
+
+Manual controls work in ordinary browsers. Opt into the labelled polyfill 0.2.0 experiment to try actual discovery/execution in that library. Native browser-agent interoperability remains unverified.
 
 ## Run locally
 
@@ -15,9 +31,9 @@ Open http://127.0.0.1:4173/?example=catalog. Other examples: ?example=docs, ?exa
 
 ## Compatibility and execution paths
 
-Targets document.modelContext, asynchronous registerTool, getTools, executeTool(RegisteredTool, input) and AbortSignal cleanup from the [13 November 2026 draft](https://webmachinelearning.github.io/webmcp/). This experimental community draft is not a W3C Standard. Chrome documentation/implementations may expose an earlier surface; this project detects the required draft methods and does not silently adapt navigator.modelContext.
+Targets document.modelContext, asynchronous registerTool, getTools, executeTool(discovered Tool, input) and AbortSignal cleanup from the [current draft reviewed 30 November 2026](https://webmachinelearning.github.io/webmcp/). This experimental community draft is not a W3C Standard. Chrome documentation/implementations may expose an earlier surface; this project detects the required draft methods and does not silently adapt navigator.modelContext.
 
-The manual control works without WebMCP. The tool control uses actual discovery/execution in the detected draft context. If unavailable, readers may explicitly load the pinned [polyfill 0.1.1](THIRD-PARTY.md). Its mode is visibly labelled, and it does not establish native browser-agent interoperability. HTTPS or a trustworthy localhost origin is required. No external agent integration is claimed from a manual click or a mock test.
+The manual control works without WebMCP. The tool control uses actual discovery/execution in the detected draft context. If unavailable, readers may explicitly load the pinned [polyfill 0.2.0](THIRD-PARTY.md). Its mode is visibly labelled, and it does not establish native browser-agent interoperability. HTTPS or a trustworthy localhost origin is required. No external agent integration is claimed from a manual click or a mock test.
 
 ## Implementation guides
 

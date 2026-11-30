@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-30 — discovery and usefulness update
+
+- Added immediate browser entry points, task-based navigation and downloadable review resources.
+- Added page titles, canonical/social metadata, crawlable HTML and standalone sitemaps.
+- Kept experimental support and product status explicit.
+- Updated the optional, unmodified polyfill to pinned 0.2.0 and added guided valid/invalid/empty input samples.
+
+
 ## 2026-11-23 — 1.0.1
 
 - Register descriptors when the environment exposes registration alone. Require the complete discovery/execution surface before enabling invocation controls.

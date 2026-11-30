@@ -1,6 +1,18 @@
 # Verification record and reproduction
 
-Latest review: 23 November 2026 against the 19 November draft. Optional polyfill is 0.1.1. The earlier browser record is retained below.
+## Current verification — 30 November 2026
+
+The 1.1.0 update uses the unmodified, integrity-checked npm standalone build of polyfill 0.2.0. Isolated headless Chrome 158.0.8127.88 on Windows, at trustworthy localhost, ran with native WebMCP disabled so the library path remained explicit.
+
+Verified: known catalogue result, wrong-type rejection without a stale displayed result, valid empty results, guided inputs, discovery of one selected tool, actual Tool objects, invocation, registration removal, re-registration and rejection of a retained stale Tool with NotFoundError.
+
+The shared playground review path additionally verified refusal, exact literal-text local approval with sent:false, execution abort and review expiry using a shortened 25 ms fixture through the real polyfill. The default 60-second wall-clock expiry was not repeated in this update.
+
+All five resource pages were checked at 390 CSS pixels with no document-wide horizontal overflow. The source-code handler tests passed: 12 shared behavior cases in each demo project. These checks establish the recorded library/browser behavior; native-agent tasks, other browsers, cross-origin delegation, server authorization and production replay protection remain unverified/out of scope.
+
+The earlier dated records are retained below.
+
+Historical review: 23 November 2026 against the 19 November draft. Optional polyfill is 0.1.1. The earlier browser record is retained below.
 
 ## Automated handler and contract tests
 
