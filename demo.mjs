@@ -1,5 +1,5 @@
 import {createTools} from './actions.mjs';
-import {draftContext,registrationContext,registerTools,invoke,loadPolyfill} from './registration.mjs';
+import {draftContext,registrationContext,registerTools,invoke,loadPolyfill} from './registration.mjs?v=1.1.0';
 import {createReviewer} from './review.mjs';
 const $=selector=>document.querySelector(selector);
 const query=new URLSearchParams(location.search);

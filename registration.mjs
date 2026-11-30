@@ -23,7 +23,7 @@ export async function invoke(context, name, input, {signal, origin=globalThis.lo
 export async function loadPolyfill() {
   if ('modelContext' in document) return false;
   await new Promise((resolve,reject) => {
-    const script=document.createElement('script');script.src='./polyfill.js';
+    const script=document.createElement('script');script.src='./polyfill.js?v=0.2.0';
     script.onload=resolve;script.onerror=()=>reject(new Error('Polyfill failed to load'));
     document.head.append(script);
   });
