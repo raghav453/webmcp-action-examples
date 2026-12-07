@@ -18,6 +18,6 @@ lifecycle.abort(); // remove this registration
 
 Version 0.2.0 discovery returns opaque `Tool` objects. Pass the discovered instance to `executeTool`; do not reconstruct it from its name or JSON fields. An old Tool rejects after removal even when a new registration reuses the same name. The helper preserves the discovered object and selects the expected origin. Cross-origin delegation is outside this demo's verification.
 
-Keep separate cancellation lifetimes: registration ends on teardown, while a caller can abort one execution. The demo cancels pending local work on pagehide and registration removal. Check actual discovery after cleanup, then register again without duplicates.
+Keep separate cancellation lifetimes: registration ends on teardown, while a caller can abort one execution. The demo cancels pending local work on pagehide and registration removal. Check actual discovery after cleanup, then register again without duplicates. For asynchronous route or lazy-module registration, see [async-tool-readiness-example.md](async-tool-readiness-example.md).
 
 [Browser evidence](../VERIFICATION.md) distinguishes handler tests, registration shims, explicit polyfill execution and unverified native-agent behavior. Older navigator.modelContext/unregisterTool snippets target another revision.

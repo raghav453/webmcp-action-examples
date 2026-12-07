@@ -13,6 +13,11 @@ export async function registerTools(context, tools) {
   catch (error) { lifecycle.abort(); throw error; }
   return lifecycle;
 }
+export async function whenToolsReady(context, work) {
+  const ready = Promise.resolve().then(typeof work === 'function' ? work : () => work);
+  if (typeof context?.waitForToolsUntil === 'function') context.waitForToolsUntil(ready);
+  return ready;
+}
 export async function invoke(context, name, input, {signal, origin=globalThis.location?.origin} = {}) {
   // Preserve the discovered Tool identity. Reconstructing it loses its registration identity.
   const found = (await context.getTools()).find(tool => tool.name === name && tool.origin === origin);

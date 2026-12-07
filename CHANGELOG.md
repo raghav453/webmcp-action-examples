@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — async tool readiness example
+
+- Added `whenToolsReady()` in `registration.mjs` with `waitForToolsUntil()` feature detection and fallback tests in `tests/actions.test.mjs`.
+- Added [docs/async-tool-readiness-example.md](docs/async-tool-readiness-example.md) covering asynchronous route/lazy tool registration and cleanup.
+
 ## 2026-11-30 — discovery and usefulness update
 
 - Added immediate browser entry points, task-based navigation and downloadable review resources.
